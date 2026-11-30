@@ -72,7 +72,7 @@ HTML_FIXUP_MENU   = '/<\/body>/i<div id="s-css-s--menu"><\/div>'
 
 %.pdf: %.texi
 	@printf "Generating $@\n"
-	@texi2pdf --clean $< > /dev/null
+	@$(TEXI2PDF) --clean $< > /dev/null
 
 %.epub: %.texi
 	@printf "Generating $@\n"

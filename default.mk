@@ -41,6 +41,7 @@ LISP_EXTRA_TARGETS ?= check-declare
 
 INSTALL_INFO     ?= $(shell command -v ginstall-info || printf install-info)
 MAKEINFO         ?= makeinfo
+TEXI2PDF         ?= texi2pdf
 MANUAL_HTML_ARGS ?= --css-ref https://$(DOMAIN)/assets/page.css
 
 GITSTATS      ?= gitstats
