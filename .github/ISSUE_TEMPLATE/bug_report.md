@@ -36,4 +36,4 @@ Please consult https://docs.magit.vc/magit/Debugging-Tools.html and make use of 
 
 Explain (1) what behavior you expected, (2) what behavior you observed, (3) and how we can reproduce the issue.
 
-Do "M-x magit-version", trigger the issue again, and post the backtrace.
+Do "M-x toggle-debug-on-error", trigger the issue again, and post the backtrace.
