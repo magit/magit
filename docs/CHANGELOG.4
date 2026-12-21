@@ -1,4 +1,13 @@
 # -*- mode: org -*-
+* v4.7.3    UNRELEASED
+
+- When prompting for a person, no longer limit choices to people
+  who authored commits reachable from HEAD.  #5663
+
+- The list of modules with changes not pushed to the push-remote,
+  could included entries for modules that do not actually have a
+  push-remote.  07f637e1b
+
 * v4.7.2    2026-11-07
 
 - Tags are now shown in the logs of submodules in the status buffer
