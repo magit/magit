@@ -308,10 +308,8 @@ want to fall back to using \"--3way\", without being prompted."
   (magit-stash--apply "pop" stash))
 
 (defun magit-stash--apply (action stash)
-  (if (magit-git-version< "2.38.0")
-      (magit-run-git "stash" action stash (and current-prefix-arg "--index"))
-    (magit-stash--apply-1 action stash)
-    (magit-refresh)))
+  (magit-stash--apply-1 action stash)
+  (magit-refresh))
 
 (defun magit-stash--apply-1 (action stash)
   (or

@@ -2340,20 +2340,16 @@ Optional ARGS are additional arguments passed to \"git branch\"."
 (defun magit-get-submodule-name (path)
   "Return the name of the submodule at PATH.
 PATH has to be relative to the super-repository."
-  (if (magit-git-version>= "2.38.0")
-      ;; "git submodule--helper name" was removed,
-      ;; but might still come back in another form.
-      (substring
-       (car (split-string
-             (car (or (magit-git-items
-                       "config" "-z"
-                       "-f" (expand-file-name ".gitmodules" (magit-toplevel))
-                       "--get-regexp" "^submodule\\..*\\.path$"
-                       (concat "^" (regexp-quote (directory-file-name path)) "$"))
-                      (error "No such submodule `%s'" path)))
-             "\n"))
-       10 -5)
-    (magit-git-string "submodule--helper" "name" path)))
+  (substring
+   (car (split-string
+         (car (or (magit-git-items
+                   "config" "-z"
+                   "-f" (expand-file-name ".gitmodules" (magit-toplevel))
+                   "--get-regexp" "^submodule\\..*\\.path$"
+                   (concat "^" (regexp-quote (directory-file-name path)) "$"))
+                  (error "No such submodule `%s'" path)))
+         "\n"))
+   10 -5))
 
 (defun magit-list-worktrees ()
   "Return list of the worktrees of this repository.
@@ -2368,9 +2364,7 @@ would claim a worktree is bare, even though the working tree is
 specified using `core.worktree'."
   (let ((remote (file-remote-p default-directory))
         worktrees worktree)
-    (dolist (line (if (magit-git-version>= "2.36")
-                      (magit-git-items "worktree" "list" "--porcelain" "-z")
-                    (magit-git-lines "worktree" "list" "--porcelain")))
+    (dolist (line (magit-git-items "worktree" "list" "--porcelain" "-z"))
       (cond ((string-prefix-p "worktree" line)
              (let ((path (substring line 9)))
                (when remote

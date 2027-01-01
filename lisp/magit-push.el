@@ -320,8 +320,7 @@ what this command will do.  To add it use something like:
                      (magit-get "branch" branch "remote")
                      (cond-let
                        [[remotes (magit-list-remotes)]]
-                       ((and (magit-git-version>= "2.27")
-                             (length= remotes 1))
+                       ((length= remotes 1)
                         (car remotes))
                        ((car (member "origin" remotes)))))))
     (if (null remote)
