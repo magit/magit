@@ -33,7 +33,7 @@
 ;;; Code:
 
 ;; Also update EMACS_VERSION in "default.mk".
-(defconst magit--minimal-emacs "28.1")
+(defconst magit--minimal-emacs "29.1") ;2023-07-30
 (defconst magit--minimal-git "2.38.0") ;2022-10-02
 
 (require 'cl-lib)

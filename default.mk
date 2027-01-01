@@ -118,7 +118,8 @@ VERSION ?= $(shell \
   git describe --tags --abbrev=0 --always | cut -c2-)
 REVDESC := $(shell test -e $(TOP).git && git describe --tags)
 
-EMACS_VERSION = 28.1
+# Also update magit--minimal-emacs.
+EMACS_VERSION = 29.1
 
 EMACS_OLD := $(shell $(EMACS_BATCH) --eval \
   "(and (version< emacs-version \"$(EMACS_VERSION)\") (princ \"true\"))")

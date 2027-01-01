@@ -10,7 +10,7 @@
 
 ;; Package-Version: 4.7.2
 ;; Package-Requires: (
-;;     (emacs   "28.1")
+;;     (emacs   "29.1")
 ;;     (compat  "31.1")
 ;;     (cond-let "1.1")
 ;;     (llama    "1.0")
