@@ -108,7 +108,7 @@ Please use your own words.  No stochastic parrots.
 
 We use [[https://github.com/magit/magit/discussions][discussions]] (not issues) for feature requests.  Please consider
 asking other users for help, where ever you like to hang out with
-other Emacs users.  not every question can only be answered by the
+other Emacs users.  Not every question can only be answered by the
 maintainer.
 
 Please consider supporting the maintainer, who makes a living
