@@ -37,10 +37,6 @@ for feature requests.  Please consider asking other users for help, where ever
 you like to hang out with other Emacs users.  Not every question can only be
 answered by the maintainer.
 
-> [!TIP]
-> The maintainer is currently taking a prolonged break (his first in ten years),
-> so if you need help, please ask other users, where ever you hang out with them.
-
 ----
 
 > [!NOTE]
