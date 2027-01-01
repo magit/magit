@@ -882,7 +882,6 @@ See info node `(magit)Debugging Tools' for more information."
                        "compat"
                        "cond-let"
                        "llama"
-                       "seq"
                        "transient"
                        "with-editor"
                        ;; Obviously `magit' itself is needed too.

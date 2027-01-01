@@ -13,8 +13,7 @@
 ;;     (emacs   "29.1")
 ;;     (compat  "31.1")
 ;;     (cond-let "1.1")
-;;     (llama    "1.0")
-;;     (seq      "2.24"))
+;;     (llama    "1.0"))
 
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -84,18 +83,6 @@ similar defect."
                             package version package package package package))
                    :emergency))
 
-;; For older Emacs releases we depend on an updated `seq' release from GNU
-;; ELPA, for `seq-keep'.  Unfortunately something else may require `seq'
-;; before `package' had a chance to put this version on the `load-path'.
-(when (and (featurep 'seq)
-           (not (fboundp 'seq-keep)))
-  (unload-feature 'seq 'force))
-(require 'seq)
-;; Furthermore, by default `package' just silently refuses to upgrade.
-(unless (fboundp 'seq-keep)
-  (magit--display-core-upgrade-instructions 'seq "2.24"))
-
-;; Likewise, we require a recent `transient'.
 (when (and (featurep 'transient)
            (not (fboundp 'transient--advise-this-command)))
   (unload-feature 'transient 'force))

@@ -164,13 +164,6 @@ ifeq "$(LLAMA_DIR)" ""
   LLAMA_DIR = $(TOP)../llama
 endif
 
-SEQ_DIR ?= $(shell \
-  find -L $(ELPA_DIR) -maxdepth 1 -regex '.*/seq-[.0-9]*' 2> /dev/null | \
-  sort | tail -n 1)
-ifeq "$(SEQ_DIR)" ""
-  SEQ_DIR = $(TOP)../seq
-endif
-
 TRANSIENT_DIR ?= $(shell \
   find -L $(ELPA_DIR) -maxdepth 1 -regex '.*/transient-[.0-9]*' 2> /dev/null | \
   sort | tail -n 1)
@@ -197,18 +190,16 @@ endif
 LOAD_PATH = -L .
 
 # When making changes here, then don't forget to adjust DEPS below,
-# ".github/ISSUE_TEMPLATE/bug_report.md", `magit-emacs-Q-command'
-# and the "Installing from the Git Repository" info node accordingly.
-# Also run "rgrep \b<another-package\b", to find other places where
-# a newly added dependency might have to be mentioned as well.  Also
-# remember that DEPS of packages that depend on Magit also have to
-# be updated.
+# `magit-emacs-Q-command' and the "Installing from the Git Repository"
+# info node accordingly.  Also run "rgrep \b<another-package\b", to
+# find other places where a newly added dependency might have to be
+# mentioned as well.  Also update the DEPS variable in Makefiles of
+# packages that depend on Magit.
 
 ifdef CYGPATH
   LOAD_PATH += -L $(shell cygpath --mixed $(COMPAT_DIR))
   LOAD_PATH += -L $(shell cygpath --mixed $(COND_LET_DIR))
   LOAD_PATH += -L $(shell cygpath --mixed $(LLAMA_DIR))
-  LOAD_PATH += -L $(shell cygpath --mixed $(SEQ_DIR))
   LOAD_PATH += -L $(shell cygpath --mixed $(TRANSIENT_DIR))
   LOAD_PATH += -L $(shell cygpath --mixed $(WITH_EDITOR_DIR))
   ifneq "$(MAGIT_SECTION_DIR)" ""
@@ -218,7 +209,6 @@ else
   LOAD_PATH += -L $(COMPAT_DIR)
   LOAD_PATH += -L $(COND_LET_DIR)
   LOAD_PATH += -L $(LLAMA_DIR)
-  LOAD_PATH += -L $(SEQ_DIR)
   LOAD_PATH += -L $(TRANSIENT_DIR)
   LOAD_PATH += -L $(WITH_EDITOR_DIR)
   ifneq "$(MAGIT_SECTION_DIR)" ""
@@ -237,7 +227,6 @@ ORG_LOAD_PATH ?= -L ../../org/lisp
 DEPS  = compat
 DEPS += cond-let
 DEPS += llama
-DEPS += seq
 DEPS += transient/lisp
 DEPS += with-editor/lisp
 

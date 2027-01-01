@@ -305,11 +305,10 @@ Now see @ref{Post-Installation Tasks}.
 @node Installing from the Git Repository
 @section Installing from the Git Repository
 
-Magit depends on the @code{compat}, @code{cond-let}, @code{llama}, @code{seq} (the built-in version
-is enough when using Emacs >= 29.1), @code{transient} and @code{with-editor} libraries
-which are available from Melpa and Melpa-Stable.  Install them using
-@code{M-x package-install RET <package> RET}.  Of course you may also install
-them manually from their repository.
+Magit depends on the @code{compat}, @code{cond-let}, @code{llama}, @code{transient} and
+@code{with-editor} packages.  Install them using @code{M-x package-install RET
+<package> RET}.  Of course you may also install them manually from
+their repositories.
 
 Then clone the Magit repository:
 
@@ -324,11 +323,11 @@ Then compile the libraries and generate the info manuals:
 $ make
 @end example
 
-If you haven't installed @code{compat}, @code{cond-let}, @code{llama}, @code{seq}
-(only for Emacs 28), @code{transient} and @code{with-editor} from Melpa, or at
-@code{/path/to/magit/../<package>}, then you have to tell @code{make} where to find
-them.  To do so create the file @code{/path/to/magit/config.mk} with the
-following content before running @code{make}:
+If you haven't installed @code{compat}, @code{cond-let}, @code{llama}, @code{transient}
+and @code{with-editor} using @code{package-install}, or by cloning to
+@code{/path/to/magit/../<package>}, then you have to tell @code{make} where to
+find them.  To do so create the file @code{/path/to/magit/config.mk} with
+the following content before running @code{make}:
 
 @example
 LOAD_PATH  = -L ~/.emacs.d/site-lisp/magit/lisp
