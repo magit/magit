@@ -1,6 +1,6 @@
 ;;; magit.el --- A Git porcelain inside Emacs  -*- lexical-binding:t; coding:utf-8 -*-
 
-;; Copyright (C) 2008-2026 The Magit Project Contributors
+;; Copyright (C) 2008-2027 The Magit Project Contributors
 
 ;; Author: Marius Vollmer <marius.vollmer@gmail.com>
 ;;     Jonas Bernoulli <emacs.magit@jonas.bernoulli.dev>
@@ -17,15 +17,15 @@
 ;; Homepage: https://github.com/magit/magit
 ;; Keywords: git tools vc
 
-;; Package-Version: 4.7.2
+;; Package-Version: 4.8.0
 ;; Package-Requires: (
 ;;     (emacs        "29.1")
 ;;     (compat       "31.1")
 ;;     (cond-let      "1.1")
 ;;     (llama         "1.0")
-;;     (magit-section "4.7")
-;;     (transient     "0.13")
-;;     (with-editor   "3.6"))
+;;     (magit-section "4.8")
+;;     (transient     "0.14")
+;;     (with-editor   "3.7"))
 
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
