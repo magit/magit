@@ -1864,7 +1864,7 @@ To visit the file in the worktree, regardless of what the current diff
 is about, use \
 \\<magit-diff-section-map>\
 \\[magit-diff-visit-worktree-file] \
-(`magit-diff-visit-worktree-file').
+\(`magit-diff-visit-worktree-file').
 
 In the past \\`<return>' (this command) used to go to the file in the
 worktree, if point is on an added or context line of a diff showing

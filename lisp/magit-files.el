@@ -726,7 +726,7 @@ Git, then fallback to using `delete-file'."
                      current-prefix-arg))
   (let ((args (and force (list "--force"))))
     (when-let ((dirs (seq-filter #'file-directory-p files)))
-      (if (yes-or-no-p (format "Recursively delete %s %S:"
+      (if (yes-or-no-p (format "Recursively delete %s %S?"
                                (if (length= dirs 1) "directory" "directories")
                                (string-join dirs ",")))
           (push "-r" args)
